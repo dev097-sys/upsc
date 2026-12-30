@@ -1,0 +1,11 @@
+PRAGMA foreign_keys=ON;
+CREATE TABLE IF NOT EXISTS app_meta(key TEXT PRIMARY KEY,value TEXT NOT NULL);
+CREATE TABLE IF NOT EXISTS sources(source_id TEXT PRIMARY KEY,title TEXT NOT NULL,authority TEXT,url TEXT NOT NULL,document_type TEXT,exam_year INTEGER,status TEXT DEFAULT 'discovered',verification_note TEXT,created_at TEXT DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE IF NOT EXISTS syllabus_nodes(node_id TEXT PRIMARY KEY,parent_id TEXT REFERENCES syllabus_nodes(node_id),exam_stage TEXT NOT NULL,paper_code TEXT,subject TEXT,level INTEGER NOT NULL,title TEXT NOT NULL,official_text TEXT,source_id TEXT REFERENCES sources(source_id),status TEXT DEFAULT 'draft');
+CREATE TABLE IF NOT EXISTS questions(question_id TEXT PRIMARY KEY,exam_year INTEGER NOT NULL,stage TEXT NOT NULL,paper_code TEXT NOT NULL,question_number TEXT NOT NULL,question_text TEXT NOT NULL,question_language TEXT DEFAULT 'English',source_id TEXT REFERENCES sources(source_id),page_number INTEGER,extraction_status TEXT DEFAULT 'imported',review_status TEXT DEFAULT 'unreviewed',UNIQUE(exam_year,stage,paper_code,question_number));
+CREATE TABLE IF NOT EXISTS question_topic_map(question_id TEXT REFERENCES questions(question_id),node_id TEXT REFERENCES syllabus_nodes(node_id),mapping_type TEXT DEFAULT 'secondary',review_status TEXT DEFAULT 'pending',confidence REAL,review_note TEXT,PRIMARY KEY(question_id,node_id));
+CREATE TABLE IF NOT EXISTS learner_attempts(attempt_id TEXT PRIMARY KEY,question_id TEXT REFERENCES questions(question_id),attempted_at TEXT NOT NULL,is_correct INTEGER,time_seconds INTEGER,confidence INTEGER,error_category TEXT,reflection TEXT);
+CREATE TABLE IF NOT EXISTS learning_items(item_id TEXT PRIMARY KEY,node_id TEXT REFERENCES syllabus_nodes(node_id),item_type TEXT NOT NULL,title TEXT NOT NULL,content TEXT,status TEXT DEFAULT 'not_started',due_date TEXT);
+CREATE TABLE IF NOT EXISTS revision_log(revision_id TEXT PRIMARY KEY,node_id TEXT REFERENCES syllabus_nodes(node_id),revised_at TEXT NOT NULL,quality_score INTEGER,next_due TEXT,notes TEXT);
+CREATE INDEX IF NOT EXISTS idx_q_year_stage ON questions(exam_year,stage);
+CREATE INDEX IF NOT EXISTS idx_map_node ON question_topic_map(node_id);

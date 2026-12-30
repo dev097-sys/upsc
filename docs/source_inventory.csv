@@ -1,0 +1,5 @@
+source_id,title,authority,url,document_type,exam_year,status,verification_note
+UPSC-EXAM-ARCHIVE,Previous examination question papers,UPSC,https://upsc.gov.in/examinations/previous-question-papers,archive,,discovered,Register each individual paper PDF before importing
+UPSC-EXAM-NOTICES,Examination notifications,UPSC,https://upsc.gov.in/examinations/active-examinations,notification,,discovered,Use the applicable CSE notification as the syllabus authority
+NCERT-TEXTBOOKS,NCERT textbooks,NCERT,https://ncert.nic.in/textbook.php,learning_source,,discovered,Reference catalogue only
+PIB,Press Information Bureau,Government of India,https://pib.gov.in, current_affairs,,discovered,Use as a primary government release source

@@ -1,0 +1,5 @@
+node_id,parent_id,exam_stage,paper_code,subject,level,title,official_text
+PSIR1-01,,Optional,PSIR-I,Political Theory,1,Political Theory,Verify exact wording against official notification
+PSIR1-02,,Optional,PSIR-I,Indian Government and Politics,1,Indian Government and Politics,Verify exact wording against official notification
+PSIR2-01,,Optional,PSIR-II,Comparative Politics,1,Comparative Politics,Verify exact wording against official notification
+PSIR2-02,,Optional,PSIR-II,International Relations,1,International Relations,Verify exact wording against official notification
